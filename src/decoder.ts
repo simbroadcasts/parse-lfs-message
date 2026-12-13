@@ -1,3 +1,4 @@
+import { decodeCP1250 } from "./decoders/cp1250";
 import { decodeCP1252 } from "./decoders/cp1252";
 import { decodeShiftJIS } from "./decoders/shift-jis";
 import { decodeBig5 } from "./decoders/big5";
@@ -47,6 +48,10 @@ export interface Decoder {
 
 export const createDecoder = (codepage: Codepage): Decoder => {
   const encoding = codepages[codepage];
+
+  if (encoding === "CP1250") {
+    return { decode: decodeCP1250 };
+  }
 
   if (encoding === "CP1252") {
     return { decode: decodeCP1252 };
